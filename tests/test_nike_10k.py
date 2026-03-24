@@ -475,10 +475,10 @@ def main():
             cfg = yaml.safe_load(f) or {}
 
     ap = argparse.ArgumentParser(description="End-to-end test on Nike FY2023 10-K")
-    ap.add_argument("--provider",      choices=["claude", "huggingface_api", "local"],
+    ap.add_argument("--provider",      choices=["groq", "claude", "huggingface_api", "local"],
                     default=None, help="LLM provider (overrides config.yaml)")
     ap.add_argument("--all-providers", action="store_true",
-                    help="Run all three providers and compare")
+                    help="Run all providers and compare")
     ap.add_argument("--pdf",           type=Path, default=None,
                     help="Path to existing Nike 10-K PDF (skip download)")
     ap.add_argument("--skip-ingest",   action="store_true",
@@ -490,7 +490,7 @@ def main():
     if args.mode:
         cfg.setdefault("parsing", {})["mode"] = args.mode
 
-    console.rule("[bold]AI Leadership Insight Agent — Nike 10-K Test")
+    console.rule("[bold]Company Documents Assistant Agent — Nike 10-K Test")
     console.print(
         "[dim]Document: Nike Inc. Form 10-K FY2023 (PatronusAI/financebench)\n"
         "Notoriously difficult: 106 pages, complex financial tables, "
@@ -512,9 +512,9 @@ def main():
 
     # ── 4. Run Q&A ─────────────────────────────────────────────────────────────
     providers_to_run = (
-        ["claude", "huggingface_api", "local"]
+        ["groq", "claude", "huggingface_api", "local"]
         if args.all_providers
-        else [args.provider or cfg.get("llm", {}).get("provider", "claude")]
+        else [args.provider or cfg.get("llm", {}).get("provider", "groq")]
     )
 
     all_metrics: dict[str, dict] = {}
