@@ -1,0 +1,50 @@
+paths:
+  documents: "documents"
+  parsed:    "parsed"
+  chroma_db: "chroma_db"
+
+parsing:
+  # "standard" uses Docling default pipeline (fast, good for text-layer PDFs)
+  # "vlm"      uses SmolDocling-256M backend (better for complex layouts, ~2x slower)
+  # "glmocr"   uses GLM-OCR 0.9B (best for scanned/complex, needs ~1.5 GB VRAM)
+  mode: "standard"
+  force_ocr: false          # set true to OCR every page regardless of text layer
+  table_mode: "accurate"    # "fast" | "accurate"  (TableFormer mode)
+
+chunking:
+  max_text_tokens: 512      # max tokens per text chunk
+  overlap_tokens:  64       # token overlap between consecutive text chunks
+  # tables are always kept atomic (never split)
+
+retrieval:
+  top_k_dense:   20
+  top_k_bm25:    20
+  top_k_rerank:  6
+  embedding_model:  "BAAI/bge-m3"
+  reranker_model:   "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  device: "mps"             # "mps" | "cpu" | "cuda"
+
+llm:
+  # provider: "claude" | "groq" | "huggingface_api" | "local"
+  provider: "groq"
+
+  claude:
+    model: "claude-3-5-haiku-20241022"   # swap to claude-3-5-sonnet-20241022 for more power
+    max_tokens: 1024
+
+  groq:
+    # Free tier at console.groq.com — ~300 tok/s, no GPU needed
+    model: "llama-3.1-8b-instant"   # 1M tokens/day free
+    max_tokens: 2048
+
+  huggingface_api:
+    # Runs on HuggingFace servers — no local GPU needed, uses your HF token
+    model: "Qwen/Qwen2.5-72B-Instruct"   # requires HF PRO; swap to meta-llama/Llama-3.3-70B-Instruct for free tier
+    max_tokens: 1024
+
+  local:
+    # Runs on M4 Pro via MPS — loads ~14-16 GB unified memory
+    model: "Qwen/Qwen2.5-7B-Instruct"   # or "meta-llama/Llama-3.1-8B-Instruct"
+    device: "mps"
+    torch_dtype: "float16"
+    max_new_tokens: 1024

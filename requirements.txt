@@ -1,0 +1,37 @@
+# ── Stage 1: Document Parsing ─────────────────────────────────────────────────
+docling>=2.15.0                  # unified parser (PDF, DOCX, PPTX, HTML, XBRL)
+docling-core>=2.6.0
+glmocr>=0.1.0                    # GLM-OCR 0.9B for complex/scanned PDFs
+
+# ── Stage 2: Chunking ─────────────────────────────────────────────────────────
+# (pure Python, no extra deps)
+
+# ── Stage 3: Embedding + Vector Store ─────────────────────────────────────────
+chromadb>=0.5.0
+sentence-transformers>=3.3.0     # BAAI/bge-m3 embeddings
+rank-bm25>=0.2.2                 # BM25 sparse index
+numpy>=1.26.0
+
+# ── Stage 4: Re-ranking ───────────────────────────────────────────────────────
+# cross-encoder via sentence-transformers (already above)
+
+# ── Stage 5: LLM Answer Generation ────────────────────────────────────────────
+anthropic>=0.40.0                # Claude API
+groq>=0.9.0                      # Groq cloud API (free tier, Llama-3.3-70B)
+transformers>=4.47.0             # Llama / Qwen via HuggingFace
+huggingface-hub>=0.27.0          # HF Inference API + model downloads
+accelerate>=1.2.0                # device_map + MPS support
+torch>=2.5.0                     # MPS backend for Apple Silicon
+
+# ── Visualization ─────────────────────────────────────────────────────────────
+matplotlib>=3.9.0                # charts and plots
+
+# ── Test / Evaluation ─────────────────────────────────────────────────────────
+datasets>=3.0.0                  # HuggingFace datasets (FinanceBench loader)
+pymupdf>=1.24.0                  # PDF → image for GLM-OCR fallback (fitz)
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+pydantic>=2.9.0
+pyyaml>=6.0.2
+tqdm>=4.67.0
+rich>=13.9.0                     # pretty terminal output

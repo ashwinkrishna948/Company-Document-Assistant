@@ -1,0 +1,16 @@
+# Generated outputs
+chroma_db/
+parsed/
+output/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Environment
+.env
+*.env
+
+# Local model cache
+models/
